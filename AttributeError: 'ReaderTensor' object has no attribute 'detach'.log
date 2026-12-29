@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "C:\Temp\Data\Packages\forge-neo\modules_forge\main_thread.py", line 30, in work
+    self.result = self.func(*self.args, **self.kwargs)
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\modules\txt2img.py", line 142, in txt2img_function
+    processed = processing.process_images(p)
+  File "C:\Temp\Data\Packages\forge-neo\modules\processing.py", line 821, in process_images
+    manage_model_and_prompt_cache(p)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Temp\Data\Packages\forge-neo\modules\processing.py", line 786, in manage_model_and_prompt_cache
+    p.sd_model, just_reloaded = forge_model_reload()
+                                ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Temp\Data\Packages\forge-neo\venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in inference_mode
+    return func(*args, **kwargs)
+  File "C:\Temp\Data\Packages\forge-neo\modules\sd_models.py", line 376, in forge_model_reload
+    sd_model = forge_loader(state_dict, additional_state_dicts=additional_state_dicts)
+  File "C:\Temp\Data\Packages\forge-neo\venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in inference_mode
+    return func(*args, **kwargs)
+  File "C:\Temp\Data\Packages\forge-neo\backend\loader.py", line 866, in forge_loader
+    state_dicts, estimated_config = split_state_dict(sd, additional_state_dicts=additional_state_dicts)
+                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\backend\loader.py", line 809, in split_state_dict
+    sd, metadata, guess = _load_unet(path)
+                          ~~~~~~~~~~^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\backend\loader.py", line 786, in _load_unet
+    sd, metadata = load_torch_file(path, return_metadata=True)
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\extensions\sd-forge-sdxl-gguf-brandulateai\scripts\sdxl_gguf_loader.py", line 155, in _wrapped
+    param = ParameterGGUF(tensor)
+  File "C:\Temp\Data\Packages\forge-neo\backend\operations_gguf.py", line 48, in __new__
+    return super().__new__(cls, torch_tensor, requires_grad=False)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\venv\Lib\site-packages\torch\nn\parameter.py", line 60, in __new__
+    t = data.detach().requires_grad_(requires_grad)
+        ^^^^^^^^^^^
+AttributeError: 'ReaderTensor' object has no attribute 'detach'
