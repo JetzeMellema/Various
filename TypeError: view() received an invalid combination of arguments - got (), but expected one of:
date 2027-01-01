@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "C:\Temp\Data\Packages\forge-neo\modules_forge\main_thread.py", line 30, in work
+    self.result = self.func(*self.args, **self.kwargs)
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\modules\txt2img.py", line 142, in txt2img_function
+    processed = processing.process_images(p)
+  File "C:\Temp\Data\Packages\forge-neo\modules\processing.py", line 821, in process_images
+    manage_model_and_prompt_cache(p)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Temp\Data\Packages\forge-neo\modules\processing.py", line 786, in manage_model_and_prompt_cache
+    p.sd_model, just_reloaded = forge_model_reload()
+                                ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Temp\Data\Packages\forge-neo\venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in inference_mode
+    return func(*args, **kwargs)
+  File "C:\Temp\Data\Packages\forge-neo\modules\sd_models.py", line 377, in forge_model_reload
+    sd_model = forge_loader(state_dict, additional_state_dicts=additional_state_dicts)
+  File "C:\Temp\Data\Packages\forge-neo\venv\Lib\site-packages\torch\utils\_contextlib.py", line 158, in inference_mode
+    return func(*args, **kwargs)
+  File "C:\Temp\Data\Packages\forge-neo\backend\loader.py", line 866, in forge_loader
+    state_dicts, estimated_config = split_state_dict(sd, additional_state_dicts=additional_state_dicts)
+                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\backend\loader.py", line 809, in split_state_dict
+    sd, metadata, guess = _load_unet(path)
+                          ~~~~~~~~~~^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\backend\loader.py", line 786, in _load_unet
+    sd, metadata = load_torch_file(path, return_metadata=True)
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\Data\Packages\forge-neo\backend\utils.py", line 95, in load_torch_file
+    torch_tensor = torch_tensor.view(*shape)
+TypeError: view() received an invalid combination of arguments - got (), but expected one of:
+ * (torch.dtype dtype)
+ * (tuple of ints size)
